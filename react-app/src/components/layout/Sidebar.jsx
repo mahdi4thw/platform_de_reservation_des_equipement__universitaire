@@ -12,7 +12,7 @@ export default function Sidebar({ open = false, onClose }) {
   const nav = (
     <nav className="space-y-1" onClick={onClose}>
       <NavLink className={linkClass} to="/dashboard">Dashboard</NavLink>
-      <NavLink className={linkClass} to="/equipements">Salles</NavLink>
+      <NavLink className={linkClass} to="/salles">Salles</NavLink>
       <NavLink className={linkClass} to="/materiels">Equipements</NavLink>
       <NavLink className={linkClass} to="/reservations">Reservations</NavLink>
       {user?.role === 'admin' && <NavLink className={linkClass} to="/admin/users">Utilisateurs</NavLink>}

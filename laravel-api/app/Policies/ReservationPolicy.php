@@ -14,7 +14,7 @@ class ReservationPolicy
 
     public function create(User $user): bool
     {
-        return $user->role === 'professeur';
+        return in_array($user->role, ['professeur', 'staff'], true);
     }
 
     public function cancel(User $user, Reservation $reservation): bool

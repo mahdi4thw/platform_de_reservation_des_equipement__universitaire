@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import ReservationStatus from '../../components/reservations/ReservationStatus.jsx';
+import Spinner from '../../components/ui/Spinner.jsx';
 import { useReservations } from '../../hooks/useReservations';
 import { cancelReservation } from '../../services/reservationService';
 
@@ -22,7 +23,7 @@ export default function ReservationList() {
     }
   };
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading) return <div className="grid min-h-[calc(100vh-180px)] place-items-center"><Spinner /></div>;
 
   return (
     <section className="rounded border bg-white">
@@ -54,4 +55,3 @@ export default function ReservationList() {
     </section>
   );
 }
-

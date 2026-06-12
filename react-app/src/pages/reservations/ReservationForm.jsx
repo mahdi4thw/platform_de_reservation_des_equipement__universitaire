@@ -94,7 +94,7 @@ export default function ReservationForm() {
           <textarea className="min-h-24 rounded border px-3 py-2" placeholder="Ex: cours BD, TP reseaux, reunion..." value={form.motif} onChange={(e) => setForm({ ...form, motif: e.target.value })} required />
         </label>
 
-        <button className="rounded bg-slate-900 px-4 py-2 text-white disabled:opacity-60" disabled={saving}>
+        <button className="rounded bg-[#24539a] px-4 py-2 text-white hover:bg-[#1d467f] disabled:opacity-60" disabled={saving}>
           {saving ? 'Envoi...' : 'Envoyer'}
         </button>
       </form>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNotifications } from '../../hooks/useNotifications';
+import Spinner from '../../components/ui/Spinner.jsx';
 import { confirmReservation, rejectReservation } from '../../services/reservationService';
 import { markContactMessageAsRead } from '../../services/contactService';
 
@@ -64,7 +65,7 @@ export default function NotificationsPanel() {
     }
   }
 
-  if (loading) return <p className="p-4">Chargement...</p>;
+  if (loading) return <div className="grid min-h-[calc(100vh-180px)] place-items-center p-4"><Spinner /></div>;
 
   return (
     <section className="space-y-6">

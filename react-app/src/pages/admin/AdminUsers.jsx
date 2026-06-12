@@ -68,7 +68,7 @@ export default function AdminUsers() {
     <section className="space-y-5">
       <div>
         <h1 className="text-xl font-semibold">Gestion des utilisateurs</h1>
-        <p className="text-sm text-slate-500">Creer les comptes admin et professeur.</p>
+        <p className="text-sm text-slate-500">Creer les comptes admin, professeur et staff.</p>
       </div>
 
       <form className="grid gap-3 rounded border bg-white p-4 md:grid-cols-3" onSubmit={submit}>
@@ -78,6 +78,7 @@ export default function AdminUsers() {
         <select className="rounded border px-3 py-2" value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
           <option value="admin">Admin</option>
           <option value="professeur">Professeur</option>
+          <option value="staff">Staff</option>
         </select>
         <input className="rounded border px-3 py-2" placeholder="Departement" value={form.departement} onChange={(e) => setForm({ ...form, departement: e.target.value })} />
         <label className="flex items-center gap-2 rounded border px-3 py-2 text-sm">
@@ -86,7 +87,7 @@ export default function AdminUsers() {
         </label>
         {error && <p className="text-sm text-red-700 md:col-span-3">{error}</p>}
         <div className="flex gap-2 md:col-span-3">
-          <button className="rounded bg-slate-900 px-4 py-2 text-white">{editingId ? 'Modifier' : 'Ajouter'}</button>
+          <button className="rounded bg-[#24539a] px-4 py-2 text-white hover:bg-[#1d467f]">{editingId ? 'Modifier' : 'Ajouter'}</button>
           {editingId && <button className="rounded border px-4 py-2" type="button" onClick={() => { setEditingId(null); setForm(emptyForm); }}>Annuler</button>}
         </div>
       </form>

@@ -29,6 +29,16 @@ class UserSeeder extends Seeder
             ]
         );
 
+        User::updateOrCreate(
+            ['email' => 'staff@univ.test'],
+            [
+                'name' => 'Staff Demo',
+                'password' => Hash::make('password'),
+                'role' => 'staff',
+                'departement' => 'Administration',
+            ]
+        );
+
         User::whereIn('email', ['etudiant@univ.test', 'agent@univ.test'])
             ->update(['role' => 'professeur']);
     }

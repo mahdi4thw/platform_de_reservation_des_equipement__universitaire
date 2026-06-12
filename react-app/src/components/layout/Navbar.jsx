@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Menu } from 'lucide-react';
 import { useAuth } from '../../hooks/useAuth';
 import NotificationDropdown from '../ui/NotificationDropdown';
 
@@ -13,16 +14,12 @@ export default function Navbar({ onMenuClick }) {
         {/* Partie gauche */}
         <div className="flex items-center gap-4">
           <button
-            className="grid h-10 w-10 place-items-center rounded-lg bg-white text-[#24539a] shadow-md transition hover:-translate-y-0.5 hover:bg-yellow-300 hover:shadow-lg"
+            className="grid h-10 w-10 place-items-center rounded-xl bg-white text-[#24539a] shadow-md transition hover:bg-yellow-300 active:scale-95"
             onClick={onMenuClick}
             type="button"
             aria-label="Ouvrir le menu"
           >
-            <span className="grid gap-1">
-              <span className="block h-[2px] w-5 rounded-full bg-current" />
-              <span className="block h-[2px] w-5 rounded-full bg-current" />
-              <span className="block h-[2px] w-5 rounded-full bg-current" />
-            </span>
+            <Menu size={20} strokeWidth={2} />
           </button>
 
           <Link to="/dashboard" aria-label="Retour au dashboard">
@@ -35,26 +32,26 @@ export default function Navbar({ onMenuClick }) {
 
           <div className="hidden items-center gap-2 sm:flex">
             <button
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/70 text-lg font-bold text-white transition hover:bg-yellow-300 hover:text-[#24539a]"
+              className="grid h-9 w-9 place-items-center rounded-full border-2 border-white/80 text-white transition hover:bg-white hover:text-[#24539a] active:scale-95"
               onClick={() => navigate(-1)}
               type="button"
               aria-label="Page precedente"
             >
-              &larr;
+              <ArrowLeft size={16} strokeWidth={2.5} />
             </button>
 
             <button
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/70 text-lg font-bold text-white transition hover:bg-yellow-300 hover:text-[#24539a]"
+              className="grid h-9 w-9 place-items-center rounded-full border-2 border-white/80 text-white transition hover:bg-white hover:text-[#24539a] active:scale-95"
               onClick={() => navigate(1)}
               type="button"
               aria-label="Page suivante"
             >
-              &rarr;
+              <ArrowRight size={16} strokeWidth={2.5} />
             </button>
           </div>
         </div>
 
-        {/* Menu centré */}
+        {/* Menu centre */}
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 text-sm font-bold uppercase tracking-wide lg:flex">
           <a
             className="transition hover:text-yellow-300"
@@ -65,7 +62,7 @@ export default function Navbar({ onMenuClick }) {
 
           <a
             className="transition hover:text-yellow-300"
-            href="/equipements"
+            href="/salles"
           >
             Salles
           </a>
@@ -107,7 +104,7 @@ export default function Navbar({ onMenuClick }) {
 
       </div>
 
-      {/* Réseaux sociaux */}
+      {/* Reseaux sociaux */}
       <div className="fixed right-0 top-1/2 z-40 hidden -translate-y-1/2 flex-col md:flex">
         <a
           className="social-icon grid h-12 w-12 place-items-center border-b border-white/20 bg-[#24539a] text-xl font-bold text-white hover:bg-[#1d467f]"

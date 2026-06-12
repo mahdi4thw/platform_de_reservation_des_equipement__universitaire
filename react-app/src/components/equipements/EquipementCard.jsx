@@ -6,10 +6,12 @@ export default function EquipementCard({ equipement, canEdit = false, canDelete 
   const activeReservations = equipement.reservations || [];
   const isReserved = activeReservations.length > 0;
   const imageUrl = equipement.image || equipement.photo;
+  const isSalle = ['salle', 'amphi', 'laboratoire'].includes(equipement.type);
+  const basePath = isSalle ? '/salles' : '/materiels';
 
   return (
     <article className="group overflow-hidden rounded border bg-white shadow">
-      <Link to={`/equipements/${equipement.id}`} className="block hover:text-slate-700">
+      <Link to={`${basePath}/${equipement.id}`} className="block hover:text-slate-700">
         <div className="bg-[#24539a] p-4 text-white transition-colors group-hover:bg-yellow-300 group-hover:text-[#24539a]">
           <div className="flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
@@ -48,7 +50,7 @@ export default function EquipementCard({ equipement, canEdit = false, canDelete 
       </Link>
       {(canEdit || canDelete) && (
         <div className="mx-4 mb-4 flex gap-2 border-t pt-3">
-          {canEdit && <Link className="rounded border px-3 py-2 text-sm hover:bg-slate-50" to={`/equipements/${equipement.id}/modifier`}>Modifier</Link>}
+          {canEdit && <Link className="rounded border px-3 py-2 text-sm hover:bg-slate-50" to={`${basePath}/${equipement.id}/modifier`}>Modifier</Link>}
           {canDelete && <button className="rounded border border-red-200 px-3 py-2 text-sm text-red-700 hover:bg-red-50" onClick={() => onDelete?.(equipement.id)}>Supprimer</button>}
         </div>
       )}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import ReservationStatus from '../../components/reservations/ReservationStatus.jsx';
 import RejectModal from '../../components/ui/RejectModal.jsx';
+import Spinner from '../../components/ui/Spinner.jsx';
 import { getReservation, confirmReservation, rejectReservation, cancelReservation } from '../../services/reservationService';
 import { useAuth } from '../../hooks/useAuth';
 import { formatDateTime } from '../../utils/helpers';
@@ -99,7 +100,7 @@ export default function ReservationDetail() {
     }
   }
 
-  if (loading) return <p>Chargement...</p>;
+  if (loading) return <div className="grid min-h-[calc(100vh-180px)] place-items-center"><Spinner /></div>;
   if (!reservation) return <p>Réservation non trouvée</p>;
 
   return (

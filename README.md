@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Application de reservation d'equipements universitaires
 
 Stack prevue :
@@ -39,3 +40,6 @@ npm install
 npm run dev
 ```
 
+=======
+# platform_de_reservation_des_equipement__universitaire
+>>>>>>> b3a9e22a0714638160f41ae6eea664c5b316226e

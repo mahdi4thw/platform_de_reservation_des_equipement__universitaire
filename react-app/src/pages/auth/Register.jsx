@@ -16,7 +16,9 @@ export default function Register() {
   return (
     <main className="grid min-h-screen place-items-center px-4">
       <div className="w-full max-w-md">
-        <img className="mx-auto mb-5 h-24 w-auto" src="/assets/isb-logo.png" alt="ISB" />
+        <Link to="/" aria-label="Retour a la page d accueil">
+        <img className="mx-auto mb-5 h-24 w-auto" src="/assets/isb-logo.png" alt="ISB"/>
+        </Link>
         <form className="rounded border bg-white p-6" onSubmit={submit}>
           <h1 className="text-xl font-semibold">Inscription</h1>
           {Object.keys(form).map((field) => (

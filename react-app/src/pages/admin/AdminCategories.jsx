@@ -59,7 +59,7 @@ export default function AdminCategories() {
       <form className="grid gap-3 rounded border bg-white p-4 md:grid-cols-[1fr_2fr_auto]" onSubmit={submit}>
         <input className="rounded border px-3 py-2" placeholder="Libelle" value={form.libelle} onChange={(e) => setForm({ ...form, libelle: e.target.value })} required />
         <input className="rounded border px-3 py-2" placeholder="Description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-        <button className="rounded bg-slate-900 px-4 py-2 text-white">{editingId ? 'Modifier' : 'Ajouter'}</button>
+        <button className="rounded bg-[#24539a] px-4 py-2 text-white hover:bg-[#1d467f]">{editingId ? 'Modifier' : 'Ajouter'}</button>
         {error && <p className="text-sm text-red-700 md:col-span-3">{error}</p>}
       </form>
 
@@ -89,4 +89,3 @@ export default function AdminCategories() {
     </section>
   );
 }
-

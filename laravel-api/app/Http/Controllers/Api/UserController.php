@@ -20,7 +20,7 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8'],
-            'role' => ['required', Rule::in(['admin', 'professeur'])],
+            'role' => ['required', Rule::in(['admin', 'professeur', 'staff'])],
             'departement' => ['nullable', 'string', 'max:100'],
             'is_active' => ['boolean'],
         ]);
@@ -34,7 +34,7 @@ class UserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:8'],
-            'role' => ['required', Rule::in(['admin', 'professeur'])],
+            'role' => ['required', Rule::in(['admin', 'professeur', 'staff'])],
             'departement' => ['nullable', 'string', 'max:100'],
             'is_active' => ['boolean'],
         ]);

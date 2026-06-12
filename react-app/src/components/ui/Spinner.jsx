@@ -1,6 +1,9 @@
-export default function Spinner() {
+export default function Spinner({ className = '' }) {
   return (
-    <div className="inline-block h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-slate-900" />
+    <div
+      className={`inline-block h-12 w-12 animate-spin rounded-full border-[5px] border-[#24539a]/20 border-t-[#24539a] ${className}`}
+      aria-label="Chargement"
+      role="status"
+    />
   );
 }
-

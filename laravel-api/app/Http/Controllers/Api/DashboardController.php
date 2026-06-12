@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Equipement;
 use App\Models\Reservation;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -23,11 +22,11 @@ class DashboardController extends Controller
     public function reservationsSemaine()
     {
         return response()->json(Reservation::query()
-            ->select(DB::raw('DATE(date_debut) as date'), DB::raw('COUNT(*) as total'))
-            ->where('date_debut', '>=', now()->subDays(7))
-            ->groupBy('date')
-            ->orderBy('date')
-            ->get());
+            ->with(['user:id,name,email', 'equipement:id,nom,type,localisation'])
+            ->where('date_debut', '>=', now()->subDays(30))
+            ->whereIn('statut', ['en_attente', 'confirmee'])
+            ->orderBy('date_debut')
+            ->get(['id', 'user_id', 'equipement_id', 'date_debut', 'date_fin', 'statut', 'motif']));
     }
 
     public function occupation()
@@ -39,4 +38,3 @@ class DashboardController extends Controller
             ->get(['id', 'nom']));
     }
 }
-
